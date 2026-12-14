@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f6f0"/><path d="M92 105h1016M92 529h1016" stroke="#cbcfc3"/>
+  <text x="92" y="156" fill="#45534b" font-family="monospace" font-size="22" letter-spacing="5">PORTAFOLIO · LA PLATA</text>
+  <text x="87" y="321" fill="#17281f" font-family="Arial,sans-serif" font-size="115" font-weight="700">Michael Vasquez<tspan fill="#337448">.</tspan></text>
+  <text x="92" y="406" fill="#45534b" font-family="Arial,sans-serif" font-size="38">Desarrollo backend y análisis funcional</text>
+  <rect x="92" y="463" width="128" height="12" fill="#cbef77"/>
+</svg>

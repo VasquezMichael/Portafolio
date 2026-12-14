@@ -1,65 +1,19 @@
-# Bienvenidos a mi portafolio web
+# Portafolio de Michael Vasquez
 
-## Descripción
+[Visitar el portafolio](https://michael-web.netlify.app/)
 
-¡Hola, soy Mike! Bienvenidos a mi portafolio personal 💻
+Portafolio en español, con foco en desarrollo backend, integraciones y análisis funcional. Cada caso separa el problema, el aporte y una decisión técnica. Los diagramas son ilustrativos y no muestran información interna de clientes ni datos de producción.
 
-## Tecnologías
+## Desarrollo
 
-- **Framework Frontend:** Next.js
-- **Estilos:** Tailwind CSS y Styled Components
-- **Efectos:** Animate On Scroll Library y Swiper
-- **Iconos:** React Icons
-- **Navegación Interna:** React Scroll
+Requiere Node.js 22 o superior.
 
-## Contenido
+```sh
+npm ci
+npm run dev
+npm run lint
+npm test
+npm run build
+```
 
-- [Perfil](#perfil)
-- [Skills](#skills)
-- [Estudios](#estudios)
-- [Proyectos](#proyectos)
-- [Experiencia Profesional](#experiencia-profesional)
-
-## Perfil
-
-Soy estudiante de Licenciatura en sistemas en la universidad nacional de la plata, de forma paralela me capacito como desarrollador frontend de manera autodicacta, busco engrandecer mis conocimientos y consolidarme dentro de del ambito profesional.
-
-## Skills
-
-- JavaScript
-- Node js
-- React
-- Tailwind CSS
-- My sql
-- Git
-- Git hub
-- HTML y css
-
-## Estudios
-
-- Licenciatura en sistemas - Universidad nacional de la plata
-- JavaScript - Coder house
-- react js - Coder house
-- Argentina programa- Mumuki
-
-## Proyectos
-
-- Barber-shop: https://barberzz.netlify.app/
-- Mk rolex: https://mkrolex.netlify.app/
-- Zz shop: https://zz-shop.netlify.app/
-- Portafolio: https://mike-porfolio.netlify.app/
-
-## Experiencia Profesional
-
-- Administrativo en Puro de Origen
-- Tecnico informatico en Ja Miners
-
-## Contacto
-
-Seguime en mis redes 😄
-Linkedin: https://www.linkedin.com/in/michael-vasquez-4b4827205/
-Git hub: https://github.com/VasquezMichael
-
----
-
-¡Gracias por visitar mi portafolio web!
+La página principal se prerenderiza con Next.js. El contenido de proyectos y experiencia vive en `src/app/portfolio-data.mjs`. El despliegue usa Netlify con `npm run build` y el directorio `.next`.

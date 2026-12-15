@@ -20,5 +20,18 @@ test('portfolio destinations are HTTPS and only published code samples are linke
     assert.equal(url.protocol, 'https:');
     assert.ok(['github.com', 'www.linkedin.com'].includes(url.hostname));
   }
-  assert.equal(projects.filter(({ source }) => source).length, 1);
+  assert.deepEqual(projects.flatMap(({ source }) => source ? [source] : []), [
+    'https://github.com/VasquezMichael/automatizacion_arcore',
+    'https://github.com/VasquezMichael/puro-origen-eerr',
+  ]);
+});
+
+
+test('Mobirent credits the team and describes the documented contribution', () => {
+  const mobirent = projects.find(({ id }) => id === 'mobirent');
+  assert.ok(mobirent);
+  assert.match(mobirent.description, /en equipo junto a Tomás Ferrer/);
+  assert.match(mobirent.contribution, /dos factores/);
+  assert.match(mobirent.decision, /reservas futuras/);
+  assert.ok(mobirent.stack.includes('MongoDB'));
 });

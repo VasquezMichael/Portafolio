@@ -35,7 +35,7 @@ function ProjectVisual({ type }) {
       <span className="visual-title">CAPAS DE LA APLICACIÓN</span>
       <div className="layer"><span>INTERFAZ</span><b>React</b></div>
       <div className="layer"><span>SERVIDOR</span><b>Node.js + Express</b></div>
-      <div className="layer"><span>DATOS</span><b>MySQL</b></div>
+      <div className="layer"><span>DATOS</span><b>MongoDB</b></div>
     </div>
   );
 }
@@ -54,7 +54,7 @@ function Project({ project }) {
           <summary>Ver decisión técnica</summary>
           <p>{project.decision}</p>
         </details>
-        {project.source && <a className="text-link" href={project.source}>Ver código en GitHub <Arrow diagonal /></a>}
+        {project.source && <a className="text-link" href={project.source} aria-label={`Ver código en GitHub: ${project.title}`}>Ver código en GitHub <Arrow diagonal /></a>}
       </div>
     </article>
   );

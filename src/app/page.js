@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { experience, profile, projects } from './portfolio-data.mjs';
+import { education, experience, profile, projects, technologyGroups } from './portfolio-data.mjs';
 
 function Arrow({ diagonal = false }) {
   return <span aria-hidden="true">{diagonal ? '↗' : '↓'}</span>;
@@ -67,13 +67,13 @@ export default function Home() {
       <header className="shell topbar">
         <a className="brand" href="#" aria-label="Michael Vasquez, inicio"><span>MV<span className="brand-dot">.</span></span><span>Michael Vasquez</span></a>
         <nav aria-label="Navegación principal">
-          <a href="#proyectos">Proyectos</a><a href="#trayectoria">Trayectoria</a><a className="nav-contact" href="#contacto">Contacto <Arrow diagonal /></a>
+          <a href="#proyectos">Proyectos</a><a href="#stack">Stack</a><a href="#trayectoria">Trayectoria</a><a href="#formacion">Formación</a><a className="nav-contact" href="#contacto">Contacto <Arrow diagonal /></a>
         </nav>
       </header>
       <main id="contenido">
         <section className="shell hero" id="Sobremi" aria-labelledby="intro-title">
           <div className="intro">
-            <p className="eyebrow"><span className="signal" /> LA PLATA, ARGENTINA</p>
+            <p className="eyebrow"><span className="signal" /> {profile.location.toLocaleUpperCase('es-AR')}</p>
             <h1 id="intro-title">Michael<br />Vasquez<span className="period">.</span></h1>
             <p className="hero-role">Desarrollo backend y análisis funcional</p>
             <p className="intro-copy">Construyo integraciones y aplicaciones que resuelven problemas de operación. Mi experiencia con procesos y ERP me ayuda a definir qué construir y cómo comprobar que funciona.</p>
@@ -83,7 +83,7 @@ export default function Home() {
             </div>
           </div>
           <div className="portrait">
-            <div className="portrait-frame"><Image src="/mike.jpg" width={420} height={470} preload alt="Retrato de Michael Vasquez" sizes="(max-width: 650px) 84vw, (max-width: 900px) 36vw, 345px" /></div>
+            <div className="portrait-frame"><Image src="/retrato-michael.webp" width={900} height={1390} preload alt="Retrato de Michael Vasquez" sizes="(max-width: 650px) 84vw, (max-width: 900px) 36vw, 345px" /></div>
             <div className="portrait-caption"><span>01 / PERFIL</span><span>UNLP · APU</span></div>
           </div>
         </section>
@@ -98,21 +98,43 @@ export default function Home() {
           </div>
           <div className="project-grid">{projects.map((project) => <Project key={project.id} project={project} />)}</div>
         </section>
+        <section className="shell stack-section" id="stack" aria-labelledby="stack-title">
+          <div className="section-head">
+            <div><p className="eyebrow">02 / TECNOLOGÍAS</p><h2 id="stack-title">Stack<span className="period">.</span></h2></div>
+            <p>Herramientas que usé en mis proyectos de desarrollo e integración.</p>
+          </div>
+          <div className="stack-grid">{technologyGroups.map(({ area, tools }) => (
+            <article className="stack-card" key={area}>
+              <h3>{area}</h3>
+              <ul className="tags">{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+            </article>
+          ))}</div>
+        </section>
         <section className="shell career" id="trayectoria" aria-labelledby="career-title">
-          <div><p className="eyebrow">02 / EXPERIENCIA Y FORMACIÓN</p><h2 id="career-title">Trayectoria<span className="period">.</span></h2><p className="career-intro">Pasé del soporte técnico a coordinar procesos de operación. Hoy combino esa experiencia con mis estudios de informática y el desarrollo de software.</p></div>
+          <div><p className="eyebrow">03 / EXPERIENCIA PROFESIONAL</p><h2 id="career-title">Trayectoria<span className="period">.</span></h2><p className="career-intro">Pasé del soporte técnico a coordinar procesos de operación. Hoy relevo necesidades de los usuarios y coordino mejoras con equipos técnicos.</p></div>
           <div className="timeline">
-            {experience.map((item) => <article key={item.organization}><p className="eyebrow">{item.time}</p><h3>{item.organization}</h3><p className="timeline-role">{item.role}</p><p>{item.description}</p></article>)}
-            <article id="Formacion"><p className="eyebrow">EN CURSO</p><h3>Universidad Nacional de La Plata</h3><p className="timeline-role">Analista Programador Universitario (APU)</p></article>
+            {experience.map((item) => <article key={item.organization}><p className="eyebrow">{item.time}</p><h3>{item.organization}</h3><p className="timeline-role">{item.role}</p><p>{item.description}</p>{item.highlights && <ul className="timeline-highlights">{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>}</article>)}
+          </div>
+        </section>
+        <section className="shell career education" id="formacion" aria-labelledby="education-title">
+          <div><p className="eyebrow">04 / EDUCACIÓN</p><h2 id="education-title">Formación<span className="period">.</span></h2></div>
+          <div className="timeline">
+            {education.map((item) => (
+              <article key={item.id} id={item.id}>
+                <p className="eyebrow">{item.time}</p><h3>{item.organization}</h3>
+                {item.programs.map((program) => <p className="timeline-role" key={program}>{program}</p>)}
+              </article>
+            ))}
           </div>
         </section>
         <section className="contact-section" id="contacto" aria-labelledby="contact-title">
           <div className="shell contact-inner">
-            <div><p className="eyebrow">03 / CONTACTO</p><h2 id="contact-title">Hablemos<span>.</span></h2><p>Me interesan roles junior de backend y análisis funcional, donde pueda construir, probar y mejorar software en equipo.</p></div>
+            <div><p className="eyebrow">05 / CONTACTO</p><h2 id="contact-title">Hablemos<span>.</span></h2><p>Me interesan roles junior de backend y análisis funcional, donde pueda construir, probar y mejorar software en equipo.</p></div>
             <div className="actions"><a className="button primary" href={profile.linkedin}>LinkedIn <Arrow diagonal /></a><a className="button secondary" href={profile.github}>GitHub <Arrow diagonal /></a></div>
           </div>
         </section>
       </main>
-      <footer className="shell footer"><span>Michael Vasquez</span><span>La Plata, Argentina</span></footer>
+      <footer className="shell footer"><span>Michael Vasquez</span><span>{profile.location}</span></footer>
     </>
   );
 }

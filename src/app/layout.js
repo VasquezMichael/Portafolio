@@ -3,7 +3,7 @@ import './globals.css';
 export const metadata = {
   metadataBase: new URL('https://michael-web.netlify.app'),
   title: 'Michael Vasquez | Backend y análisis funcional',
-  description: 'Portafolio de Michael Vasquez: desarrollo backend, integraciones y validación funcional. La Plata, Argentina.',
+  description: 'Portafolio de Michael Vasquez: desarrollo backend, integraciones y validación funcional. La Plata, Buenos Aires, Argentina.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',

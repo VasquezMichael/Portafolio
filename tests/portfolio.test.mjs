@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { profile, projects } from '../src/app/portfolio-data.mjs';
+import { education, experience, profile, projects, technologyGroups } from '../src/app/portfolio-data.mjs';
 
 test('each project has a unique anchor and tells a complete case study', () => {
   assert.equal(projects.length, 3);
@@ -34,4 +34,19 @@ test('Mobirent credits the team and describes the documented contribution', () =
   assert.match(mobirent.contribution, /dos factores/);
   assert.match(mobirent.decision, /reservas futuras/);
   assert.ok(mobirent.stack.includes('MongoDB'));
+});
+
+
+test('profile shows the complete location and separates education from professional experience', () => {
+  assert.equal(profile.location, 'La Plata, Buenos Aires, Argentina');
+  assert.deepEqual(experience.map(({ organization }) => organization), ['Puro de Origen', 'JA Miners']);
+  assert.deepEqual(education.map(({ organization }) => organization), ['Universidad Nacional de La Plata', 'Coderhouse']);
+  assert.deepEqual(education[1].programs, ['Curso de JavaScript', 'Curso de React.js']);
+  assert.match(experience[0].highlights.join(' '), /OCR.*Intermedia IT.*Product Owner.*proveedor del ERP/);
+});
+
+test('technology summary groups the tools used across the three cases', () => {
+  const tools = technologyGroups.flatMap((group) => group.tools);
+  for (const tool of ['React', 'Next.js', 'Node.js', 'NestJS', 'Express', 'MongoDB', 'Playwright']) assert.ok(tools.includes(tool));
+  assert.equal(new Set(tools).size, tools.length);
 });
